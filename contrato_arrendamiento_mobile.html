@@ -903,9 +903,10 @@ function calcEquipo(){
     sub+=imp;
   });
   var iva=ivaActivo?sub*.16:0;
-  document.getElementById('subtotalEquipo').textContent='$'+sub.toFixed(2);
-  document.getElementById('ivaEquipo').textContent='$'+iva.toFixed(2);
-  document.getElementById('totalEquipo').textContent='$'+(sub+iva).toFixed(2);
+  var fm=function(n){return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  document.getElementById('subtotalEquipo').textContent=fm(sub);
+  document.getElementById('ivaEquipo').textContent=fm(iva);
+  document.getElementById('totalEquipo').textContent=fm(sub+iva);
 }
 function addRow(){
   var tr=document.createElement('tr');
